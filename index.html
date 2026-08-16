@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para alguém especial 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08090d;
+    color: #f4f0e8;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   TELA DE ENTRADA
+========================= */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background:
+        radial-gradient(circle at center, rgba(205,179,107,.08), transparent 35%),
+        #07080c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    padding: 30px;
+    animation: introAppear 2s ease;
+}
+
+.intro-small {
+    color: #cdb36b;
+    letter-spacing: 5px;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.intro-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 10vw, 90px);
+    font-weight: 300;
+    line-height: .95;
+    margin-bottom: 25px;
+}
+
+.intro-content h1 span {
+    color: #d9bd70;
+    font-style: italic;
+}
+
+.intro-content p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+.enter-btn {
+    padding: 15px 38px;
+    background: transparent;
+    color: #d9bd70;
+    border: 1px solid rgba(205,179,107,.5);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.enter-btn:hover {
+    background: rgba(205,179,107,.1);
+    border-color: #d9bd70;
+    transform: translateY(-3px);
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FUNDO
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(212,175,55,.10), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(90,110,160,.10), transparent 35%),
+        linear-gradient(135deg, #07080c, #11131a 50%, #08090d);
+}
+
+.glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(218,183,91,.035);
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: -2;
+    animation: floatingGlow 10s infinite alternate ease-in-out;
+}
+
+.glow.one {
+    top: -200px;
+    left: -150px;
+}
+
+.glow.two {
+    bottom: -250px;
+    right: -150px;
+    animation-delay: 3s;
+}
+
+@keyframes floatingGlow {
+    from {
+        transform: translate(0,0) scale(1);
+    }
+
+    to {
+        transform: translate(80px,50px) scale(1.2);
+    }
+}
+
+/* =========================
+   PARTÍCULAS
+========================= */
+
+.particle {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: #d9bd70;
+    border-radius: 50%;
+    opacity: .5;
+    z-index: -1;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .6;
+    }
+
+    80% {
+        opacity: .4;
+    }
+
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 25px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: appear 2s ease forwards;
+}
+
+.small-title {
+    color: #cdb36b;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 10vw, 105px);
+    font-weight: 300;
+    line-height: .9;
+    margin-bottom: 30px;
+}
+
+.hero h1 span {
+    color: #d9bd70;
+    font-style: italic;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: auto;
+    color: #aaa;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 45px;
+    background: linear-gradient(#cdb36b, transparent);
+    margin: 12px auto 0;
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+
+section {
+    min-height: 100vh;
+    padding: 110px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-inner {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.eyebrow {
+    color: #cdb36b;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 75px);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+.text {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 700px;
+}
+
+/* =========================
+   FOTO + TEXTO
+========================= */
+
+.memory {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.memory.reverse .photo {
+    order: 2;
+}
+
+.photo {
+    position: relative;
+}
+
+.photo img {
+    width: 100%;
+    max-height: 700px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(.88);
+    border-radius: 3px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
+    transition: transform .8s ease, filter .8s ease;
+}
+
+.photo:hover img {
+    transform: scale(1.015);
+    filter: saturate(1);
+}
+
+.photo::before {
+    content: '';
+    position: absolute;
+    inset: 15px -15px -15px 15px;
+    border: 1px solid rgba(205,179,107,.25);
+    z-index: -1;
+}
+
+/* =========================
+   FRASE
+========================= */
+
+.quote-section {
+    text-align: center;
+    min-height: 65vh;
+}
+
+.quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 6vw, 70px);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.15;
+    max-width: 950px;
+    margin: auto;
+}
+
+.quote span {
+    color: #d9bd70;
+}
+
+/* =========================
+   CARTA
+========================= */
+
+.letter {
+    max-width: 850px;
+    margin: auto;
+    padding: 60px 50px;
+    border: 1px solid rgba(205,179,107,.2);
+    background: rgba(255,255,255,.015);
+    box-shadow: 0 30px 80px rgba(0,0,0,.25);
+}
+
+.letter p {
+    color: #b7b4ad;
+    line-height: 2.1;
+    margin-bottom: 22px;
+    font-size: 15px;
+}
+
+.signature {
+    margin-top: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #e0c981;
+    font-style: italic;
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final {
+    min-height: 100vh;
+    text-align: center;
+}
+
+.final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 10vw, 100px);
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+.final h2 span {
+    color: #d9bd70;
+}
+
+.final p {
+    max-width: 650px;
+    margin: auto;
+    color: #999;
+    line-height: 2;
+}
+
+.marriage {
+    margin-top: 60px;
+    display: inline-block;
+    padding: 18px 30px;
+    border: 1px solid rgba(205,179,107,.35);
+    color: #d9bd70;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+}
+
+.footer {
+    padding: 30px;
+    text-align: center;
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 800px) {
+
+    section {
+        padding: 90px 25px;
+    }
+
+    .memory {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .memory.reverse .photo {
+        order: initial;
+    }
+
+    .photo::before {
+        inset: 10px -8px -8px 8px;
+    }
+
+    .letter {
+        padding: 35px 25px;
+    }
+
+    .hero h1 {
+        font-size: 62px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     TELA DE ENTRADA
+========================= -->
+
+<div class="intro-screen" id="introScreen">
+
+    <div class="intro-content">
+
+        <div class="intro-small">
+            Uma pequena coisa que fiz para você
+        </div>
+
+        <h1>
+            Antes de<br>
+            <span>começar...</span>
+        </h1>
+
+        <p>
+            Acho que você deveria ver isso até o final.
+        </p>
+
+        <button class="enter-btn" onclick="enterSite()">
+            ENTRAR
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FUNDO
+========================= -->
+
+<div class="background"></div>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+
+<!-- =========================
+     PARTÍCULAS
+========================= -->
+
+<script>
+
+for(let i = 0; i < 35; i++){
+
+    const particle = document.createElement('div');
+
+    particle.className = 'particle';
+
+    particle.style.left = Math.random() * 100 + '%';
+
+    particle.style.animationDuration =
+        (8 + Math.random() * 15) + 's';
+
+    particle.style.animationDelay =
+        Math.random() * 10 + 's';
+
+    document.body.appendChild(particle);
+
+}
+
+</script>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            Uma pequena homenagem
+        </div>
+
+        <h1>
+            Para uma pessoa<br>
+            <span>especial.</span>
+        </h1>
+
+        <p>
+            Algumas pessoas fazem parte da nossa história
+            há tanto tempo que a gente nem percebe
+            o quanto elas se tornaram importantes.
+        </p>
+
+    </div>
+
+    <div class="scroll">
+        continue
+    </div>
+
+</section>
+
+
+<!-- =========================
+     O TEMPO
+========================= -->
+
+<section>
+
+    <div class="section-inner reveal">
+
+        <div class="eyebrow">
+            O tempo
+        </div>
+
+        <h2 class="section-title">
+            Engraçado como a vida funciona.
+        </h2>
+
+        <p class="text">
+
+            A gente se conhece há vários anos.
+            Crescemos, seguimos caminhos diferentes,
+            tivemos nossas próprias histórias e experiências.
+
+            <br><br>
+
+            A vida foi levando cada um para um lado.
+
+            <br><br>
+
+            E então, depois de tanto tempo,
+            eu volto para Barreiras...
+
+            e, de alguma forma,
+            a gente volta a se aproximar.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOTO 1
+========================= -->
+
+<section>
+
+    <div class="section-inner memory reveal">
+
+        <div class="photo">
+
+            <img src="foto1.jpg" alt="Foto dela">
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">
+                Primeira lembrança
+            </div>
+
+            <h2 class="section-title">
+                Algumas pessoas a gente nunca esquece.
+            </h2>
+
+            <p class="text">
+
+                Mesmo com o tempo passando,
+                algumas pessoas continuam guardadas
+                em algum cantinho da nossa memória.
+
+                <br><br>
+
+                Você é uma dessas pessoas.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOTO 2
+========================= -->
+
+<section>
+
+    <div class="section-inner memory reverse reveal">
+
+        <div class="photo">
+
+            <img src="foto2.jpg" alt="Foto dela">
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">
+                Admiração
+            </div>
+
+            <h2 class="section-title">
+                Sim, você é bonita.
+            </h2>
+
+            <p class="text">
+
+                E eu não vou fingir que nunca reparei nisso.
+                😂
+
+                <br><br>
+
+                Sempre achei você linda.
+
+                Mas hoje, conversando novamente,
+                percebo que existe muito mais para admirar
+                além daquilo que os olhos conseguem perceber.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FRASE
+========================= -->
+
+<section class="quote-section">
+
+    <div class="section-inner reveal">
+
+        <div class="eyebrow">
+            Mas existe algo maior
+        </div>
+
+        <div class="quote">
+
+            “A beleza chama atenção,
+            mas é a <span>pessoa</span>
+            que faz alguém permanecer.”
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOTO 3
+========================= -->
+
+<section>
+
+    <div class="section-inner memory reveal">
+
+        <div class="photo">
+
+            <img src="foto3.jpg" alt="Foto dela">
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">
+                Quem você é
+            </div>
+
+            <h2 class="section-title">
+                Você tem seu próprio jeito.
+            </h2>
+
+            <p class="text">
+
+                Você tem sua fé,
+                seus princípios,
+                sua maneira de enxergar a vida
+
+                e esse seu jeito todo certinho
+
+                que eu, sinceramente,
+                acho engraçado demais. 😂
+
+                <br><br>
+
+                Enquanto você está aí toda crente,
+                eu estou aqui tentando convencer
+                você de que nosso casamento ainda vai acontecer.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOTO 4
+========================= -->
+
+<section>
+
+    <div class="section-inner memory reverse reveal">
+
+        <div class="photo">
+
+            <img src="foto4.jpg" alt="Foto dela">
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">
+                O reencontro
+            </div>
+
+            <h2 class="section-title">
+                Talvez algumas aproximações tenham hora certa.
+            </h2>
+
+            <p class="text">
+
+                Talvez a gente precisasse viver
+                nossas próprias histórias
+                antes de voltar a conversar assim.
+
+                <br><br>
+
+                Não sei exatamente o que a vida pretende.
+
+                E talvez nem precise saber.
+
+                <br><br>
+
+                Só sei que estou gostando
+                de ter você por perto novamente.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOTO 5
+========================= -->
+
+<section>
+
+    <div class="section-inner memory reveal">
+
+        <div class="photo">
+
+            <img src="foto5.jpg" alt="Foto dela">
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">
+                Uma coisa sincera
+            </div>
+
+            <h2 class="section-title">
+                Eu gosto da pessoa que você é.
+            </h2>
+
+            <p class="text">
+
+                Gosto das nossas conversas.
+
+                Das brincadeiras.
+
+                Das diferenças.
+
+                <br><br>
+
+                Até das vezes em que você provavelmente pensa:
+
+                “Meu Deus, de onde esse homem tira essas ideias?”
+
+                😂
+
+                <br><br>
+
+                Talvez seja justamente isso
+                que torne tudo tão divertido.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOTO 6
+========================= -->
+
+<section>
+
+    <div class="section-inner memory reverse reveal">
+
+        <div class="photo">
+
+            <img src="foto6.jpg" alt="Foto dela">
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">
+                E no fim...
+            </div>
+
+            <h2 class="section-title">
+                Fico feliz por ter reencontrado você.
+            </h2>
+
+            <p class="text">
+
+                Independentemente do que acontecer daqui para frente,
+
+                quero que você saiba que sua presença
+                voltou a ocupar um lugar bonito na minha vida.
+
+                <br><br>
+
+                E isso, por si só,
+                já é motivo suficiente
+                para eu fazer essa pequena homenagem.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CARTA
+========================= -->
+
+<section>
+
+    <div class="section-inner reveal">
+
+        <div
+            class="eyebrow"
+            style="text-align:center;"
+        >
+            Algumas palavras
+        </div>
+
+        <div class="letter">
+
+            <p>
+                Talvez você ache exagero eu ter feito
+                uma página inteira só para você.
+            </p>
+
+            <p>
+                Mas eu sempre achei que algumas pessoas
+                merecem saber quando são admiradas.
+            </p>
+
+            <p>
+                Você é uma pessoa que eu admiro.
+                Pela sua beleza, claro.
+                Mas principalmente pela pessoa
+                que você escolheu ser.
+            </p>
+
+            <p>
+                E mesmo sendo tão diferentes em algumas coisas,
+                eu gosto dessa diferença.
+
+                Você toda da igreja...
+                e eu sendo eu. 😂
+            </p>
+
+            <p>
+                Talvez Deus tenha um plano completamente diferente
+                do que eu imagino.
+
+                Talvez a gente continue apenas sendo grandes amigos.
+
+                Talvez a vida nos surpreenda.
+            </p>
+
+            <p>
+                Mas seja qual for o caminho,
+                eu fico feliz que nossos caminhos
+                tenham se cruzado novamente.
+            </p>
+
+            <div class="signature">
+
+                — De alguém que gosta muito de você.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<section class="final">
+
+    <div class="section-inner reveal">
+
+        <div class="eyebrow">
+            Antes de você ir...
+        </div>
+
+        <h2>
+
+            Ainda bem que<br>
+
+            <span>você voltou.</span>
+
+        </h2>
+
+        <p>
+
+            Que a nossa amizade continue leve,
+            que nossas conversas continuem boas,
+            que a vida continue nos aproximando
+            da maneira que tiver que ser.
+
+        </p>
+
+        <div class="marriage">
+
+            P.S.: Sobre o casamento...
+            eu ainda não desisti. 😂🤍
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     RODAPÉ
+========================= -->
+
+<div class="footer">
+
+    FEITO COM CARINHO • 2026
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =========================
+   ENTRAR NO SITE
+========================= */
+
+const introScreen =
+    document.getElementById('introScreen');
+
+
+function enterSite(){
+
+    introScreen.classList.add('hide');
+
+    document.body.style.overflow = 'auto';
+
+}
+
+
+/* =========================
+   ANIMAÇÕES AO ROLAR
+========================= */
+
+const reveals =
+    document.querySelectorAll('.reveal');
+
+
+const observer =
+    new IntersectionObserver(
+
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add('visible');
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: .15
+        }
+
+    );
+
+
+reveals.forEach(el => {
+
+    observer.observe(el);
+
+});
+
+
+/* =========================
+   BLOQUEIA A ROLAGEM INICIAL
+========================= */
+
+document.body.style.overflow = 'hidden';
+
+</script>
+
+</body>
+</html>
